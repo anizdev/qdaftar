@@ -17,7 +17,29 @@
         });
 
        
-            
+            function createDefaultUsers() {
+    // Default admin
+    users.push({
+        id: 'admin',
+        username: 'admin',
+        password: 'admin123',
+        role: 'admin',
+        createdAt: new Date().toISOString()
+    });
+    
+    // Default user
+    users.push({
+        id: 'user1',
+        username: 'beshqozon',
+        password: '123456',
+        shopName: 'Beshqozon Non Do\'koni',
+        role: 'user',
+        createdAt: new Date().toISOString()
+    });
+    
+    saveUsers();
+    console.log('Default foydalanuvchilar yaratildi');
+}
         
         
 
@@ -347,4 +369,5 @@
         // Search functionality
         document.getElementById('searchInput').addEventListener('input', function() {
             renderDebtsList();
+
         });
