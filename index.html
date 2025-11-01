@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qarz Daftar - Professional Qarz Boshqaruv</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="style.css">
+     <script src="script.js" defer ></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg animate-pulse">
+                <i class="fas fa-wallet text-white text-2xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Qarz Daftar</h2>
+            <p class="text-gray-600">Professional qarz boshqaruv tizimi</p>
+            <div class="mt-4 w-32 h-1 bg-gray-200 rounded-full mx-auto overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4 hidden">
+        <div class="glass rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in-up">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-center text-white">
+                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fas fa-wallet text-3xl" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+                <h1 class="text-3xl font-bold mb-2">Qarz Daftar</h1>
+                <p class="opacity-90">Professional qarz boshqaruv tizimi</p>
+            </div>
+            
+            <div class="p-8">
+                <form id="loginForm" class="space-y-6">
+                    <div class="animate-slide-in" style="animation-delay: 0.1s;">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-2 text-blue-500"></i>Login
+                        </label>
+                        <input
+                            type="text"
+                            id="username"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                            placeholder="Loginingizni kiriting"
+                            required
+                        >
+                    </div>
+
+                    <div class="animate-slide-in" style="animation-delay: 0.2s;">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lock mr-2 text-blue-500"></i>Parol
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                            placeholder="Parolingizni kiriting"
+                            required
+                        >
+                    </div>
+
+                    <div id="loginError" class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl hidden animate-fade-in-up">
+                        <i class="fas fa-exclamation-circle mr-2"></i>Noto'g'ri login yoki parol
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full btn-primary text-white py-3 px-4 rounded-xl font-medium transition duration-300 animate-slide-in"
+                        style="animation-delay: 0.3s;"
+                    >
+                        <i class="fas fa-sign-in-alt mr-2"></i>Tizimga kirish
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-sm text-gray-500 animate-fade-in-up" style="animation-delay: 0.4s;">
+                    
+                 
+                      
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="min-h-screen hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b sticky top-0 z-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-wallet text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Qarz Daftar</h1>
+                            <p class="text-sm text-gray-500" id="shopName">Dukon nomi</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right hidden md:block">
+                            <p class="text-sm text-gray-600" id="userInfo">Foydalanuvchi</p>
+                            <p class="font-medium text-gray-900 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                                Online
+                            </p>
+                        </div>
+                        <div id="userAvatar" class="avatar">U</div>
+                        <div class="flex space-x-2 no-print">
+                            <button
+                                onclick="exportToExcel()"
+                                class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-200 flex items-center"
+                            >
+                                <i class="fas fa-file-excel mr-2"></i>Excel
+                            </button>
+                            <button
+                                onclick="printReport()"
+                                class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
+                            >
+                                <i class="fas fa-print mr-2"></i>Print
+                            </button>
+                            <button
+                                onclick="logout()"
+                                class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
+                            >
+                                <i class="fas fa-sign-out-alt mr-2"></i>Chiqish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-sm mb-6 overflow-hidden">
+                <nav class="flex">
+                    <button
+                        id="tabDashboard"
+                        class="flex-1 py-4 px-6 text-center font-medium text-sm bg-blue-500 text-white transition duration-300"
+                        onclick="showTab('dashboard')"
+                    >
+                        <i class="fas fa-chart-pie mr-2"></i>Dashboard
+                    </button>
+                    <button
+                        id="tabDebts"
+                        class="flex-1 py-4 px-6 text-center font-medium text-sm text-gray-500 hover:text-gray-700 transition duration-300"
+                        onclick="showTab('debts')"
+                    >
+                        <i class="fas fa-list mr-2"></i>Barcha Qarzlar
+                    </button>
+                    <button
+                        id="tabAdd"
+                        class="flex-1 py-4 px-6 text-center font-medium text-sm text-gray-500 hover:text-gray-700 transition duration-300"
+                        onclick="showTab('add')"
+                    >
+                        <i class="fas fa-plus mr-2"></i>Yangi Qarz
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Content Area -->
+            <div class="animate-fade-in-up">
+                <!-- Dashboard Tab -->
+                <div id="contentDashboard">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-money-bill-wave text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Jami Qarz</p>
+                                    <p class="text-2xl font-bold" id="totalDebt">0 so'm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-check-circle text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">To'langan</p>
+                                    <p class="text-2xl font-bold" id="totalPaid">0 so'm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-users text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Faol Qarzdorlar</p>
+                                    <p class="text-2xl font-bold" id="activeDebtsCount">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-chart-line text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">To'langanlar</p>
+                                    <p class="text-2xl font-bold" id="paidDebtsCount">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">Tezkor Harakatlar</h3>
+                            <div class="space-y-3">
+                                <button onclick="showTab('add')" class="w-full bg-blue-500 text-white py-3 px-4 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center justify-center">
+                                    <i class="fas fa-plus-circle mr-2"></i>Yangi Qarz Qo'shish
+                                </button>
+                                <button onclick="showTab('debts')" class="w-full bg-green-500 text-white py-3 px-4 rounded-lg hover:bg-green-600 transition duration-200 flex items-center justify-center">
+                                    <i class="fas fa-list mr-2"></i>Barcha Qarzlarni Ko'rish
+                                </button>
+                                <button onclick="exportToExcel()" class="w-full bg-purple-500 text-white py-3 px-4 rounded-lg hover:bg-purple-600 transition duration-200 flex items-center justify-center">
+                                    <i class="fas fa-file-excel mr-2"></i>Excelga Yuklab Olish
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">Statistika</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium">Faol qarzlar</span>
+                                        <span id="activeCountText">0 ta</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div id="activeDebtsBar" class="bg-red-500 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium">To'langan qarzlar</span>
+                                        <span id="paidCountText">0 ta</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div id="paidDebtsBar" class="bg-green-500 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debts Tab -->
+                <div id="contentDebts" class="hidden">
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                            <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                                <i class="fas fa-list mr-3 text-blue-500"></i>
+                                Barcha Qarzlar
+                            </h2>
+                            <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                                <div class="relative w-full md:w-64">
+                                    <input
+                                        type="text"
+                                        id="searchInput"
+                                        placeholder="Mijoz nomi yoki telefon bo'yicha qidirish..."
+                                        class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    >
+                                    <div class="absolute left-3 top-2.5 text-gray-400">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="debtsList">
+                            <!-- JavaScript to'ldiradi -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Debt Tab -->
+                <div id="contentAdd" class="hidden">
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-plus mr-3 text-green-500"></i>
+                            Yangi Qarz Qo'shish
+                        </h2>
+                        
+                        <form id="addDebtForm" class="max-w-2xl space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Mijoz Ismi *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="customerName"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="Ali Valiyev"
+                                        required
+                                    >
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Telefon Raqam
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="customerPhone"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="+998 90 123 45 67"
+                                    >
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Qarz Miqdori (so'm) *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="debtAmount"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="50000"
+                                    min="0"
+                                    step="5000"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Izoh (ixtiyoriy)
+                                </label>
+                                <textarea
+                                    id="debtNotes"
+                                    rows="3"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="Qarz sababi, mahsulot nomi..."
+                                ></textarea>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn-success text-white py-3 px-6 rounded-xl font-medium transition duration-300 flex items-center justify-center"
+                            >
+                                <i class="fas fa-plus-circle mr-2"></i>
+                                Qarzni Qo'shish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Report -->
+    <div id="printArea" class="hidden">
+        <div class="p-8 print-only">
+            <div class="text-center mb-6">
+                <h1 class="text-2xl font-bold" id="printShopName">Dukon Nomi</h1>
+                <p class="text-gray-600">Qarzlar Ro'yxati - <span id="printDate"></span></p>
+            </div>
+            <table class="w-full border-collapse border border-gray-300">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border border-gray-300 px-4 py-2 text-left">Mijoz</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Telefon</th>
+                        <th class="border border-gray-300 px-4 py-2 text-right">Miqdor</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Sana</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Holati</th>
+                    </tr>
+                </thead>
+                <tbody id="printDebtsList">
+                    <!-- JavaScript to'ldiradi -->
+                </tbody>
+            </table>
+            <div class="mt-6 text-right">
+                <p><strong>Jami Faol Qarz:</strong> <span id="printTotalDebt">0 so'm</span></p>
+                <p><strong>Jami To'langan:</strong> <span id="printTotalPaid">0 so'm</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
